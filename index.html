@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>If Clauses — Quiz (Immediate check)</title>
+  <style>
+    :root{
+      --bg:#f7fbff; --card:#ffffff; --muted:#666;
+      --green:#2e8b57; --blue:#2b7bbf; --orange:#e38b2b; --red:#c45b5b;
+      font-family: "Kanit", "Sarabun", system-ui, Arial, sans-serif;
+    }
+    body{margin:0;background:var(--bg);color:#222}
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#fff;border-bottom:1px solid #e6eef7}
+    header h1{font-size:18px;margin:0;color:#111}
+    nav button{margin-left:8px;padding:8px 12px;border-radius:6px;border:0;cursor:pointer;font-weight:600}
+    .btn-lesson{background:var(--green);color:#fff}
+    .btn-quiz{background:var(--blue);color:#fff}
+    main{padding:20px;max-width:1000px;margin:18px auto}
+    .card{background:var(--card);border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    .type-row{display:flex;gap:12px;flex-wrap:wrap}
+    .type-box{flex:1;min-width:220px;padding:12px;border-radius:10px}
+    .type0{background:linear-gradient(90deg,#e9f9f3,#f3fff9);border:1px solid #d7f0e3}
+    .type1{background:linear-gradient(90deg,#e9f2ff,#f3f9ff);border:1px solid #d7e8fb}
+    .type2{background:linear-gradient(90deg,#fff6ea,#fffef7);border:1px solid #f2e7cf}
+    .type3{background:linear-gradient(90deg,#fff0f0,#fff8f8);border:1px solid #f2d7d7}
+    .small{color:var(--muted);font-size:14px}
+    .lessons-list{margin-top:10px}
+    .lesson-item{padding:8px;border-radius:6px;margin-bottom:6px;background:rgba(0,0,0,0.02);cursor:pointer}
+    .lesson-item:hover{background:rgba(0,0,0,0.04)}
+    .hidden{display:none}
+    /* Quiz */
+    .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+    .select, .start-btn{padding:8px 10px;border-radius:8px;border:1px solid #ccc}
+    .start-btn{background:#2b7bbf;color:#fff;border:0;cursor:pointer}
+    .question-box{margin-top:10px}
+    .choice{padding:10px;border-radius:8px;border:1px solid #ddd;margin-bottom:8px;cursor:pointer;user-select:none}
+    .choice:hover{background:rgba(0,0,0,0.03)}
+    .choice.selected{border-color:#2b7bbf;background:rgba(43,123,191,0.07)}
+    .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:8px}
+    .result{padding:12px;border-radius:8px;background:rgba(0,0,0,0.03);margin-top:12px}
+    footer{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+    @media(max-width:640px){header h1{font-size:16px}}
+    .answer-correct{background:rgba(76,175,80,0.08);border-color:rgba(76,175,80,0.4)}
+    .answer-wrong{background:rgba(244,67,54,0.06);border-color:rgba(244,67,54,0.3)}
+    .correct-badge{display:inline-block;padding:4px 8px;border-radius:6px;background:rgba(76,175,80,0.12);color:#2e7d32;margin-left:8px;font-size:13px}
+    .wrong-badge{display:inline-block;padding:4px 8px;border-radius:6px;background:rgba(244,67,54,0.06);color:#c62828;margin-left:8px;font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>If Clauses — บทเรียน & แบบทดสอบ (คลิกตรวจทันที)</h1>
+    <nav>
+      <button class="btn-lesson" id="nav-lessons">บทเรียน</button>
+      <button class="btn-quiz" id="nav-quiz">Quiz</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- LESSONS PAGE -->
+    <section id="page-lessons" class="card">
+      <h2>บทเรียน If Clauses (สรุปสั้น)</h2>
+      <p class="small">เลือกหัวข้อเพื่ออ่านตัวอย่างบทความสั้น 10 ชิ้น — ภาษาไทย + ประโยคภาษาอังกฤษง่าย ๆ</p>
+
+      <div class="type-row" style="margin-top:12px">
+        <div class="type-box type0">
+          <h3>Type 0 — Facts / Truth</h3>
+          <p class="small">โครงสร้าง: If + Present Simple, Present Simple<br>ตัวอย่าง: If you heat water, it boils.</p>
+          <div class="lessons-list" id="list-type0"></div>
+        </div>
+
+        <div class="type-box type1">
+          <h3>Type 1 — Real / Possible</h3>
+          <p class="small">โครงสร้าง: If + Present Simple, will + V1<br>ตัวอย่าง: If it rains, I will stay home.</p>
+          <div class="lessons-list" id="list-type1"></div>
+        </div>
+
+        <div class="type-box type2">
+          <h3>Type 2 — Unreal Present</h3>
+          <p class="small">โครงสร้าง: If + Past Simple, would + V1<br>ตัวอย่าง: If I had money, I would travel.</p>
+          <div class="lessons-list" id="list-type2"></div>
+        </div>
+
+        <div class="type-box type3">
+          <h3>Type 3 — Unreal Past</h3>
+          <p class="small">โครงสร้าง: If + Past Perfect, would have + V3<br>ตัวอย่าง: If I had studied, I would have passed.</p>
+          <div class="lessons-list" id="list-type3"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;background:#fffbe6;border:1px solid #faefc2">
+        <h4>คำแนะนำครู</h4>
+        <ul>
+          <li>อ่านบทความสั้น ๆ และหา If Clause ที่ปรากฎ</li>
+          <li>ฝึกให้นักเรียนตั้งประโยค If ของตนเอง 2 ประโยคต่อ Type</li>
+          <li>ใช้ Quiz (40 ข้อ) — คลิกคำตอบแล้วจะตรวจให้ทันที</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- QUIZ PAGE -->
+    <section id="page-quiz" class="card hidden">
+      <h2>Quiz — 40 ข้อ (คลิกคำตอบแล้วตรวจทันที)</h2>
+      <div class="controls">
+        <label>เริ่ม Quiz แบบสุ่ม 40 ข้อ:</label>
+        <button id="start-quiz" class="start-btn">Start 40-Question Quiz</button>
+        <button id="restart-quiz" class="start-btn hidden" style="background:#6aa84f">เริ่มใหม่</button>
+      </div>
+
+      <div id="quiz-area" class="question-box hidden">
+        <div class="meta">
+          <div id="progress">ข้อ 0 / 40</div>
+          <div id="score">คะแนน: 0</div>
+        </div>
+
+        <div id="question-text" style="font-weight:700;margin-bottom:8px"></div>
+        <div id="choices"></div>
+
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button id="next-btn" class="start-btn" disabled>ถัดไป</button>
+        </div>
+
+        <div id="result" class="result hidden"></div>
+      </div>
+
+    </section>
+
+  </main>
+  <script>
+    // ---------- Data: lessons (10 per type) ----------
+    const lessons = {
+      type0: [
+        "If you heat ice, it melts. — ถ้าคุณให้ความร้อนกับน้ำแข็ง มันจะละลาย",
+        "If you don’t drink water, you get thirsty. — ถ้าไม่ดื่มน้ำ คุณจะกระหายน้ำ",
+        "If cats see danger, they run away. — ถ้าแมวเห็นอันตราย มันจะวิ่งหนี",
+        "If people exercise, they stay healthier. — ถ้าออกกำลังกาย คนจะสุขภาพดีขึ้น",
+        "If plants get sunlight, they grow better. — ถ้าพืชได้รับแสงแดด มันจะเติบโตดี",
+        "If you mix red and blue, you get purple. — ถ้าผสมแดงกับน้ำเงินจะได้สีม่วง",
+        "If the sun sets, the sky becomes dark. — เมื่อพระอาทิตย์ตก ท้องฟ้าจะมืด",
+        "If you don’t sleep enough, you feel tired. — ถ้านอนไม่พอจะรู้สึกเหนื่อย",
+        "If you press the power button, the computer turns on. — ถากดปุ่มพาวเวอร์ คอมพิวเตอร์จะเปิด",
+        "If salt touches water, it dissolves. — ถ้าเกลือตกลงน้ำ มันจะละลาย"
+      ],
+      type1: [
+        "If it rains this evening, I will stay at home. — ถ้าฝนตกคืนนี้ ฉันจะอยู่บ้าน",
+        "If I finish my homework early, I will play games. — ถ้าทำการบ้านเสร็จก่อน ฉันจะเล่นเกม",
+        "If she studies hard, she will pass the exam. — ถ้าเธอเรียนหนัก เธอจะผ่านการสอบ",
+        "If we leave now, we will arrive on time. — ถ้าเราออกตอนนี้ เราจะไปถึงตรงเวลา",
+        "If I see him tomorrow, I will tell him the news. — ถ้าฉันเจอเขา พรุ่งนี้ ฉันจะบอกข่าว",
+        "If they practice more, they will win the match. — ถ้าฝึกมากขึ้น พวกเขาจะชนะ",
+        "If the weather is nice, we will go to the park. — ถ้าอากาศดี เราจะไปสวน",
+        "If the shop opens, I will buy a new notebook. — ถ้าร้านเปิด ฉันจะซื้อสมุดใหม่",
+        "If I have free time, I will call you. — ถ้ามีเวลาว่าง ฉันจะโทรหาเธอ",
+        "If he wakes up late, he will miss the bus. — ถ้าเขาตื่นสาย เขาจะพลาดรถเมล์"
+      ],
+      type2: [
+        "If I had wings, I would fly around the world. — ถ้าฉันมีปีก ฉันคงบินรอบโลก",
+        "If I were taller, I would play basketball better. — ถ้าฉันสูงกว่านี้ ฉันคงเล่นบาสเกตบอลได้ดีขึ้น",
+        "If I had more money, I would buy a new phone. — ถ้ามีเงินมากกว่านี้ ฉันคงซื้อโทรศัพท์ใหม่",
+        "If she knew Spanish, she would travel to Mexico. — ถ้าเธอรู้ภาษาสเปน เธอคงไปเม็กซิโก",
+        "If he lived near school, he would walk every day. — ถ้าเขาอยู่ใกล้โรงเรียน เขาคงเดินไปทุกวัน",
+        "If I were a superhero, I would help everyone. — ถ้าฉันเป็นฮีโร่ ฉันคงช่วยทุกคน",
+        "If it were sunny today, we would go swimming. — ถ้าวันนี้แดด เราคงไปว่ายน้ำ",
+        "If we had a car, we would drive to the beach. — ถ้าเรามีรถ เราคงขับไปชายหาด",
+        "If I were rich, I would build a big house. — ถ้าฉันรวย ฉันคงสร้างบ้านหลังใหญ่",
+        "If my dog could talk, it would tell me many stories. — ถ้าหมาพูดได้ มันคงเล่าเรื่องมากมาย"
+      ],
+      type3: [
+        "If I had studied harder, I would have passed the exam. — ถ้าฉันเรียนหนักกว่านี้ ฉันคงสอบผ่าน",
+        "If she had woken up earlier, she would have caught the bus. — ถ้าเธอตื่นเชากว่านี้ เธอคงทันรถเมล์",
+        "If they had saved money, they would have traveled last year. — ถ้าพวกเขาเก็บเงิน พวกเขาคงเดินทางเมื่อปีที่แล้ว",
+        "If he had listened to me, he would have avoided the problem. — ถ้าเขาฟังฉัน เขาคงหลีกเลี่ยงปัญหา",
+        "If we had left home earlier, we would have arrived on time. — ถ้าเราออกก่อน เราคงมาถึงตรงเวลา",
+        "If I had brought an umbrella, I wouldn’t have gotten wet. — ถ้าฉันเอาร่มมาด้วย ฉันคงไม่เปียก",
+        "If she had practiced piano, she would have performed better. — ถ้าเธอฝึกเปียโน เธอคงแสดงได้ดีขึ้น",
+        "If he had eaten breakfast, he wouldn’t have felt sick. — ถ้าเขากินข้าวเช้า เขาคงไม่รู้สึกไม่สบาย",
+        "If I had known the answer, I would have told you. — ถ้าฉันรู้คำตอบ ฉันคงบอกเธอ",
+        "If they had checked the weather, they wouldn’t have gone out. — ถ้าพวกเขาเช็กสภาพอากาศ พวกเขาคงไม่ออกไปข้างนอก"
+      ]
+    };
+
+    // ---------- Quiz bank (60 questions) ----------
+    const bank = [
+      // Type0 (15)
+      {q:"If you ___ ice, it melts.", choices:["heat","heated","heating","will heat"], a:0},
+      {q:"If you don’t drink water, you ___ thirsty.", choices:["get","got","will get","have got"], a:0},
+      {q:"If cats see danger, they ___ away.", choices:["run","ran","will run","running"], a:0},
+      {q:"If plants ___ sunlight, they grow better.", choices:["get","gets","got","will get"], a:0},
+      {q:"If you mix red and blue, you ___ purple.", choices:["get","got","will get","have"], a:0},
+      {q:"If the sun ___, the sky becomes dark.", choices:["sets","set","will set","is set"], a:0},
+      {q:"If you don’t sleep enough, you ___ tired.", choices:["feel","felt","will feel","have felt"], a:0},
+      {q:"If you press the power button, the computer ___ on.", choices:["turns","turned","will turn","turn"], a:0},
+      {q:"If salt ___ water, it dissolves.", choices:["touches","touched","will touch","touch"], a:0},
+      {q:"If babies ___ hungry, they cry.", choices:["are","is","were","be"], a:0},
+      {q:"If you ___ sugar, tea becomes sweet.", choices:["add","adds","added","will add"], a:0},
+      {q:"If metal ___ hot, it expands.", choices:["gets","get","got","will get"], a:0},
+      {q:"If ice ___, it becomes water.", choices:["melts","melt","melted","will melt"], a:0},
+      {q:"If the bell ___, class ends.", choices:["rings","ring","rang","will ring"], a:0},
+      {q:"If water ___ 100°C, it boils.", choices:["reaches","reach","reached","will reach"], a:0},
+
+      // Type1 (15)
+      {q:"If it ___, I will stay at home.", choices:["rains","rained","rain","will rain"], a:0},
+      {q:"If I finish my homework, I ___ play games.", choices:["will","would","do","did"], a:0},
+      {q:"If she studies hard, she ___ the exam.", choices:["will pass","passes","pass","would pass"], a:0},
+      {q:"If we leave now, we ___ on time.", choices:["will arrive","arrive","would arrive","arrived"], a:0},
+      {q:"If I see him tomorrow, I ___ him the news.", choices:["will tell","tell","told","would tell"], a:0},
+      {q:"If the shop opens, we ___ snacks.", choices:["will buy","buy","bought","would buy"], a:0},
+      {q:"If they practice more, they ___ the match.", choices:["will win","win","won","would win"], a:0},
+      {q:"If I have free time, I ___ you.", choices:["will call","call","would call","called"], a:0},
+      {q:"If he wakes up late, he ___ the bus.", choices:["will miss","miss","would miss","missed"], a:0},
+      {q:"If the weather is good, we ___ hiking.", choices:["will go","go","went","would go"], a:0},
+      {q:"If you study, you ___ better results.", choices:["will get","get","would get","got"], a:0},
+      {q:"If the teacher ____, we will start.", choices:["arrives","arrive","arrived","will arrive"], a:0},
+      {q:"If I ___ time, I will help you.", choices:["have","has","had","would have"], a:0},
+      {q:"If she cooks dinner, we ___ together.", choices:["will eat","eat","ate","would eat"], a:0},
+      {q:"If he ___ fast, he will crash.", choices:["drives","drive","drove","would drive"], a:0},
+
+      // Type2 (15)
+      {q:"If I ___ money, I would buy a car.", choices:["had","have","will have","had had"], a:0},
+      {q:"If she ___ taller, she would play basketball.", choices:["were","was","is","will be"], a:0},
+      {q:"If he ___ English, he would travel abroad.", choices:["knew","knows","know","would know"], a:0},
+      {q:"If they ___ near here, they would visit often.", choices:["lived","live","will live","had lived"], a:0},
+      {q:"If I ___ you, I would say sorry.", choices:["were","am","was","be"], a:0},
+      {q:"If we ___ a car, we would drive to the beach.", choices:["had","have","will have","had had"], a:0},
+      {q:"If she ___ more, she would get good grades.", choices:["studied","studies","study","will study"], a:0},
+      {q:"If he ___ healthier, he would feel better.", choices:["ate","eat","eats","had eaten"], a:0},
+      {q:"If I ___ rich, I would help everyone.", choices:["were","was","am","will be"], a:0},
+      {q:"If they ___ the truth, they would not be angry.", choices:["knew","know","will know","had known"], a:0},
+      {q:"If I ___ wings, I would fly.", choices:["had","have","will have","had had"], a:0},
+      {q:"If she ___ Chinese, she would work in China.", choices:["spoke","speaks","speak","will speak"], a:0},
+      {q:"If the weather ___ nice, we would picnic.", choices:["were","was","is","will be"], a:0},
+      {q:"If he ___ time, he would join us.", choices:["had","have","has","had had"], a:0},
+      {q:"If we ___ not busy, we would go out.", choices:["were","was","are","would be"], a:0},
+
+      // Type3 (15)
+      {q:"If I ___ harder, I would have passed the exam.", choices:["had studied","studied","have studied","would study"], a:0},
+      {q:"If she ___ earlier, she would have caught the bus.", choices:["had woken up","woke up","had woke","would wake"], a:0},
+      {q:"If they ___ money, they would have traveled last year.", choices:["had saved","saved","have saved","would save"], a:0},
+      {q:"If he ___ to me, he would have avoided the problem.", choices:["had listened","listened","would listen","had listen"], a:0},
+      {q:"If we ___ home earlier, we would have arrived on time.", choices:["had left","left","would leave","had leave"], a:0},
+      {q:"If I ___ an umbrella, I wouldn’t have gotten wet.", choices:["had brought","brought","have brought","would bring"], a:0},
+      {q:"If she ___ piano, she would have performed better.", choices:["had practiced","practiced","would practice","had practice"], a:0},
+      {q:"If he ___ breakfast, he wouldn’t have felt sick.", choices:["had eaten","ate","would eat","have eaten"], a:0},
+      {q:"If I ___ the answer, I would have told you.", choices:["had known","knew","would know","have known"], a:0},
+      {q:"If they ___ the weather, they wouldn’t have gone out.", choices:["had checked","checked","would check","had check"], a:0},
+      {q:"If I ___ you, I would have helped.", choices:["had been","were","was","have been"], a:0},
+      {q:"If she ___ me, I would have come.", choices:["had called","called","would call","had call"], a:0},
+      {q:"If he ___ carefully, he wouldn’t have crashed.", choices:["had driven","drove","would drive","had drive"], a:0},
+      {q:"If we ___ earlier, we would have finished fast.", choices:["had prepared","prepared","would prepare","had prepare"], a:0},
+      {q:"If I ___ the lesson, I would have done better.", choices:["had understood","understood","would understand","had understand"], a:0}
+    ];
+
+    // ---------- Helpers ----------
+    function shuffleArray(a){
+      for(let i=a.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [a[i],a[j]]=[a[j],a[i]];
+      }
+    }
+
+    // shuffle choices but keep track of correct index
+    function shuffleChoices(question){
+      const choices = question.choices.map((c,i)=>({c,i}));
+      shuffleArray(choices);
+      const newChoices = choices.map(x=>x.c);
+      const newIndex = choices.findIndex(x=>x.i === question.a);
+      return {choices:newChoices, a:newIndex};
+    }
+
+    // render lessons lists
+    function renderLessons(){
+      document.getElementById('list-type0').innerHTML = lessons.type0.map((t,i)=>`<div class="lesson-item">(${i+1}) ${t}</div>`).join("");
+      document.getElementById('list-type1').innerHTML = lessons.type1.map((t,i)=>`<div class="lesson-item">(${i+1}) ${t}</div>`).join("");
+      document.getElementById('list-type2').innerHTML = lessons.type2.map((t,i)=>`<div class="lesson-item">(${i+1}) ${t}</div>`).join("");
+      document.getElementById('list-type3').innerHTML = lessons.type3.map((t,i)=>`<div class="lesson-item">(${i+1}) ${t}</div>`).join("");
+    }
+    renderLessons();
+
+    // ---------- App nav ----------
+    const navLessons = document.getElementById('nav-lessons');
+    const navQuiz = document.getElementById('nav-quiz');
+    const pageLessons = document.getElementById('page-lessons');
+    const pageQuiz = document.getElementById('page-quiz');
+
+    navLessons.addEventListener('click', ()=>{ pageLessons.classList.remove('hidden'); pageQuiz.classList.add('hidden'); });
+    navQuiz.addEventListener('click', ()=>{ pageQuiz.classList.remove('hidden'); pageLessons.classList.add('hidden'); });
+
+    // ---------- Quiz logic (Immediate check) ----------
+    const startBtn = document.getElementById('start-quiz');
+    const restartBtn = document.getElementById('restart-quiz');
+    const quizArea = document.getElementById('quiz-area');
+    const qText = document.getElementById('question-text');
+    const choicesDiv = document.getElementById('choices');
+    const progressEl = document.getElementById('progress');
+    const scoreEl = document.getElementById('score');
+    const nextBtn = document.getElementById('next-btn');
+    const resultDiv = document.getElementById('result');
+
+    let pool = []; // selected 40 questions with shuffled choices
+    let index = 0;
+    let score = 0;
+    let userAnswers = []; // store user selected index per q (or null)
+
+    function startQuiz(){
+      // prepare pool: clone bank, shuffle, pick 40
+      const clone = JSON.parse(JSON.stringify(bank));
+      shuffleArray(clone);
+      const pick = clone.slice(0,40);
+      pool = pick.map(q=>{
+        const sc = shuffleChoices(q);
+        return {
+          q: q.q,
+          choices: sc.choices,
+          a: sc.a,
+          original: q
+        };
+      });
+      shuffleArray(pool);
+
+      index = 0; score = 0; userAnswers = new Array(pool.length).fill(null);
+      quizArea.classList.remove('hidden');
+      resultDiv.classList.add('hidden');
+      document.getElementById('restart-quiz').classList.remove('hidden');
+      renderQuestion();
+      updateMeta();
+      nextBtn.disabled = true;
+    }
+
+    startBtn.addEventListener('click', startQuiz);
+    restartBtn.addEventListener('click', startQuiz);
+
+    function renderQuestion(){
+      const q = pool[index];
+      qText.textContent = `${index+1}. ${q.q}`;
+      choicesDiv.innerHTML = q.choices.map((c, i)=>`<div class="choice" data-i="${i}">${String.fromCharCode(65+i)}. ${c}</div>`).join('');
+      // bind click for immediate check
+      document.querySelectorAll('.choice').forEach(el=>{
+        el.addEventListener('click',(e)=>{
+          const chosen = Number(el.getAttribute('data-i'));
+          // if already answered this question, ignore further clicks
+          if(userAnswers[index] !== null) return;
+          userAnswers[index] = chosen;
+          // check correctness
+          const correct = q.a;
+          if(chosen === correct){
+            // correct
+            score++;
+            el.classList.add('answer-correct');
+            const badge = document.createElement('span'); badge.className='correct-badge'; badge.textContent='ถูกต้อง';
+            el.appendChild(badge);
+          } else {
+            // wrong
+            el.classList.add('answer-wrong');
+            const badge = document.createElement('span'); badge.className='wrong-badge'; badge.textContent='ไม่ถูกต้อง';
+            el.appendChild(badge);
+            // highlight correct choice
+            const correctEl = document.querySelector(`.choice[data-i="${correct}"]`);
+            if(correctEl){
+              correctEl.classList.add('answer-correct');
+            }
+          }
+          // disable further clicks on all choices by adding a class
+          document.querySelectorAll('.choice').forEach(c=>c.style.pointerEvents='none');
+          // show next button
+          nextBtn.disabled = false;
+          updateMeta();
+        });
+      });
+      nextBtn.textContent = (index < pool.length -1) ? 'ถัดไป' : 'เสร็จสิ้น';
+      nextBtn.disabled = true;
+    }
+
+    nextBtn.addEventListener('click', ()=> {
+      index++;
+      if(index < pool.length){
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    function finishQuiz(){
+      quizArea.classList.add('hidden');
+      resultDiv.classList.remove('hidden');
+      // summary
+      resultDiv.innerHTML = `<strong>ผลลัพธ์:</strong> คุณได้ <strong>${score}</strong> / ${pool.length} คะแนน.<br><br>`;
+      // detailed review with correct/wrong markers
+      const review = pool.map((q,i)=>{
+        const ua = userAnswers[i];
+        const ok = (ua !== null && ua === q.a);
+        const userText = (ua === null) ? "<em>ไม่ตอบ</em>" : q.choices[ua];
+        const correctText = q.choices[q.a];
+        const klass = ok ? 'answer-correct' : 'answer-wrong';
+        return `<div style="margin-bottom:10px;padding:8px;border-radius:8px;border:1px solid #eee" class="${klass}">
+          <strong>ข้อ ${i+1}:</strong> ${q.q} <br>
+          <em>คำตอบของคุณ:</em> ${userText} <br>
+          <em>คำตอบที่ถูกต้อง:</em> ${correctText}
+        </div>`;
+      }).join("");
+      resultDiv.innerHTML += review;
+      document.getElementById('restart-quiz').classList.remove('hidden');
+      progressEl.textContent = `ข้อ ${pool.length} / ${pool.length}`;
+      scoreEl.textContent = `คะแนน: ${score}`;
+    }
+
+    function updateMeta(){
+      progressEl.textContent = `ข้อ ${Math.min(index+1,pool.length)} / ${pool.length}`;
+      scoreEl.textContent = `คะแนน: ${score}`;
+    }
+
+    // initial nav state
+    pageLessons.classList.remove('hidden');
+    pageQuiz.classList.add('hidden');
+
+  </script>
+</body>
+</html>
